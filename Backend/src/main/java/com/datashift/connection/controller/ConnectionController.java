@@ -1,12 +1,14 @@
 package com.datashift.connection.controller;
 
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
 import jakarta.validation.Valid;
+
 import com.datashift.connection.dto.ConnectionRequest;
+import com.datashift.connection.dto.ConnectionResponse;
+import com.datashift.connection.domain.Connection;
 import com.datashift.connection.service.ConnectionService;
 
 @RestController
@@ -20,9 +22,24 @@ public class ConnectionController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createConnection(@Valid @RequestBody ConnectionRequest request) {
-        String message = connectionService.createConnection(request.getName());
+    public ResponseEntity<ConnectionResponse> createConnection(
+            @Valid @RequestBody ConnectionRequest request){
 
-        return ResponseEntity.status(201).body(message);
+        Connection savedConnection = connectionService.saveConnection(
+                request.getName(),
+                request.getUri(),
+                request.getDescription()
+        );
+
+        ConnectionResponse response = new ConnectionResponse(
+                savedConnection.getId(),
+                savedConnection.getName(),
+                savedConnection.getDescription(),
+                savedConnection.getCreatedAt()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 }
