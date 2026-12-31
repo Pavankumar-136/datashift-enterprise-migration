@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "connections")
 public class Connection {
-    
+
     @Id
     private String id;
 
@@ -18,7 +18,8 @@ public class Connection {
 
     private Instant createdAt;
 
-    public Connection () {}
+    public Connection() {
+    }
 
     public Connection(String name, String encryptedUri, String description) {
         this.name = name;
@@ -49,5 +50,17 @@ public class Connection {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEncryptedUri(String encryptedUri) {
+        this.encryptedUri = encryptedUri;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
